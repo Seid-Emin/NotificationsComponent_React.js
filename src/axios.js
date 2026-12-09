@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+import env from './env';
+
 const instance = axios.create({
-    baseURL: 'https://notifications-7fe85.firebaseio.com/'
+    baseURL: env.apiBaseUrl
 });
 
 export default instance;

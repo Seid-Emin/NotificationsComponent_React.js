@@ -1,10 +1,8 @@
-import React from 'react';
-
 import Notifications from '../../containers/Notifications/Notifications';
 
 import './Navbar.css';
 
-const navbar = () => {
+const Navbar = () => {
     return (
         <nav>
             <div className="nav-wrapper LightBlue">
@@ -13,6 +11,6 @@ const navbar = () => {
             </div>
         </nav>
     );
-}
+};
 
-export default navbar;
+export default Navbar;

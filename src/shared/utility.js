@@ -1,8 +1,7 @@
 // used in Notifications.js
 // Accepts
 export const checkForNotificationsDeleted = (apiResponce) => {
-    let localStorageNotifications = JSON.parse(localStorage.getItem('notifications'));
-    let checkForDeletedNotifications = localStorageNotifications;
+    let checkForDeletedNotifications = JSON.parse(localStorage.getItem('notifications')) || [];
     let newArrForNotifications = [];
     for (let i in checkForDeletedNotifications) {
         let isDeleted = apiResponce.findIndex(fetched => fetched.id === checkForDeletedNotifications[i].id);
@@ -22,7 +21,7 @@ export const checkForNotificationsChanges = (fetchedNotifications, localStorageN
     let hasChangedGlobal = false;
 
     let checkedNotifArr = [];
-    fetchedNotifications.map(fetchedNotif => {
+    fetchedNotifications.forEach(fetchedNotif => {
         let existingNotification = localStorageNotifications.find(localNotif => localNotif.id === fetchedNotif.id);
         if (existingNotification) {
             switch (existingNotification.type) {
@@ -74,17 +73,11 @@ export const checkForNotificationsChanges = (fetchedNotifications, localStorageN
                     break;
             }
         } else {
+            // new notification that is not stored locally yet
+            hasChangedGlobal = true;
             checkedNotifArr.unshift(fetchedNotif);
             isNewNotification = true;
         }
-
-        //Add new notifications if none is found in localStorage at the begining
-        let addIfNewNotificationComes = localStorageNotifications.findIndex(localNotif => localNotif.id === fetchedNotif.id);
-        if (addIfNewNotificationComes < 0) {
-            checkedNotifArr.unshift(fetchedNotif);
-            isNewNotification = true;
-        }
-        return checkedNotifArr;
     });
     return { checkedNotifArr, isNewNotification, hasChangedGlobal }
 };
