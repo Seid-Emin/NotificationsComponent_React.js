@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Added `deploy.md` with deploy steps.
+- Deploys only Firebase Hosting, to an explicitly named site.
+- Stopped tracking the Firebase deploy cache.
+
 ## 0.2.0
 
 - Moved from Create React App to Vite.

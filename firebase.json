@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "notifications-7fe85",
     "public": "build",
     "ignore": [
       "firebase.json",

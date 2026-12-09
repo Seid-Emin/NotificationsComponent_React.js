@@ -55,4 +55,4 @@ Runs ESLint.
 
 ### Deploy
 
-`npm run deploy` builds the app and deploys it with the Firebase CLI (fetched on demand via `npx`, so it is not a project dependency). Run `npx firebase-tools@latest login` once first.
+`npm run deploy` builds the app and deploys it with the Firebase CLI (fetched on demand via `npx`, so it is not a project dependency). Run `npx firebase-tools@latest login` once first. See [deploy.md](deploy.md) for details.
